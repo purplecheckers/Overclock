@@ -9,6 +9,12 @@ if place_meeting(x, y + 1, obj_wall) {
 
 // Movement
 hspd = rightKey - leftKey;
+if hspd != 0 {
+	image_xscale = hspd;
+	sprite_index = spr_player_run;
+} else {
+	sprite_index = spr_player_idle;
+};
 if jumpKeyPressed && place_meeting(x, y + 1, obj_wall) {
 	vspd += jump;
 };
@@ -19,6 +25,7 @@ if jumpKeyReleased && sign(vspd) == -1 {
 // Gravity
 if !place_meeting(x, y + 1, obj_wall) {
 	vspd += _gravity;
+	sprite_index = spr_player_jump;
 };
 
 // Collisions
