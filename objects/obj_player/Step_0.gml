@@ -7,6 +7,9 @@ if place_meeting(x, y + 1, obj_wall) {
 	vspd = 0;
 	can_jump = true;
 	coyote_clock = -1;
+	if jump_buffer_clock == -1 {
+		jump_buffer_clock = 0;
+	}
 };
 
 // Movement
@@ -17,14 +20,27 @@ if hspd != 0 {
 } else {
 	sprite_index = spr_player_idle;
 };
+
 if jumpKeyPressed && can_jump {
-	vspd += jump;
+	vspd = jump;
 	can_jump = false;
 	coyote_clock = -2;
+	jump_buffer_clock = 0;
+} else if jumpKeyPressed && !can_jump && jump_buffer_clock != -1 {
+	jump_buffer_clock = jump_buffer;
+};
+if jump_buffer_clock > 0 {
+	jump_buffer_clock--;
+	if jump_buffer_clock == 0 && place_meeting(x, y + 1, obj_wall) {
+		vspd = jump;
+		can_jump = false;
+		coyote_clock = -2;
+		jump_buffer_clock = -1;
+	};
 };
 if jumpKeyReleased && sign(vspd) == -1 {
 	vspd = 0;
-}
+};
 
 // Gravity
 if !place_meeting(x, y + 1, obj_wall) {
@@ -33,7 +49,7 @@ if !place_meeting(x, y + 1, obj_wall) {
 	} else if coyote_clock == 0 {
 		can_jump = false;
 		coyote_clock = -2;
-	}
+	};
 	if coyote_clock == -1 {
 		coyote_clock = coyote_time;
 		can_jump = true;

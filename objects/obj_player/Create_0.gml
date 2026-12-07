@@ -1,8 +1,13 @@
 hspd = 0;
 vspd = 0;
 movespd = 6;
+currentspd = 0;
+maxspd = 10;
+acceleration = 0.2;
 _gravity = 0.4;
-jump = -10;
+jump = -10.5;
 can_jump = false;
 coyote_time = 10;
 coyote_clock = 0;
+jump_buffer = 5;
+jump_buffer_clock = 0;
