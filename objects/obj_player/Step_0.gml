@@ -17,8 +17,21 @@ hspd = rightKey - leftKey;
 if hspd != 0 {
 	image_xscale = hspd;
 	sprite_index = spr_player_run;
+	if currentspd == 0 {
+		currentspd = minspd;
+	} else if currentspd < maxspd {
+		currentspd += acceleration;
+		if currentspd < minspd {
+			currentspd = minspd;
+		};
+	};
 } else {
 	sprite_index = spr_player_idle;
+	if currentspd > 1 {
+		currentspd -= deceleration;
+	} else {
+		currentspd = 0;
+	}
 };
 
 if jumpKeyPressed && can_jump {
@@ -60,13 +73,13 @@ if !place_meeting(x, y + 1, obj_wall) {
 };
 
 // Collisions
-if place_meeting(x + movespd * hspd, y, obj_wall) {
-	x += movespd * hspd;
+if place_meeting(x + currentspd * image_xscale, y, obj_wall) {
+	x += currentspd * image_xscale;
 	while place_meeting(x, y, obj_wall) {
-		x -= sign(hspd);
+		x -= sign(image_xscale);
 	};
 } else {
-	x += movespd * hspd;
+	x += currentspd * image_xscale;
 };
 if place_meeting(x, y + vspd, obj_wall) {
 	y += vspd;

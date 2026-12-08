@@ -4,7 +4,7 @@
   "bboxMode":2,
   "bbox_bottom":63,
   "bbox_left":20,
-  "bbox_right":47,
+  "bbox_right":43,
   "bbox_top":24,
   "collisionKind":1,
   "collisionTolerance":0,
