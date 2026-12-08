@@ -27,6 +27,7 @@
   "resources":[
     {"id":{"name":"ft_audio_nugget","path":"fonts/ft_audio_nugget/ft_audio_nugget.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
+    {"id":{"name":"obj_spring","path":"objects/obj_spring/obj_spring.yy",},},
     {"id":{"name":"obj_timer","path":"objects/obj_timer/obj_timer.yy",},},
     {"id":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
@@ -34,6 +35,9 @@
     {"id":{"name":"spr_player_idle","path":"sprites/spr_player_idle/spr_player_idle.yy",},},
     {"id":{"name":"spr_player_jump","path":"sprites/spr_player_jump/spr_player_jump.yy",},},
     {"id":{"name":"spr_player_run","path":"sprites/spr_player_run/spr_player_run.yy",},},
+    {"id":{"name":"spr_player_stop","path":"sprites/spr_player_stop/spr_player_stop.yy",},},
+    {"id":{"name":"spr_player_turn","path":"sprites/spr_player_turn/spr_player_turn.yy",},},
+    {"id":{"name":"spr_spring","path":"sprites/spr_spring/spr_spring.yy",},},
     {"id":{"name":"spr_timer_holder","path":"sprites/spr_timer_holder/spr_timer_holder.yy",},},
     {"id":{"name":"spr_wall","path":"sprites/spr_wall/spr_wall.yy",},},
   ],
