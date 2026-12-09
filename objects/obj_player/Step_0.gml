@@ -17,8 +17,10 @@ hspd = rightKey - leftKey;
 if hspd != 0 {
 	if image_xscale != hspd && currentspd != 0 {
 		turning = true;
-		savedspd = currentspd;
-	}
+		if savedspd = 0 {
+			savedspd = currentspd;
+		};
+	};
 	sprite_index = spr_player_run;
 	if currentspd == 0 {
 		currentspd = minspd;
@@ -30,9 +32,14 @@ if hspd != 0 {
 			};
 		} else {
 			sprite_index = spr_player_turn;
-			currentspd -= deceleration * 2;
+			if currentspd > savedspd * -1 {
+				currentspd -= deceleration * 2;
+			} else {
+				currentspd = savedspd * -1;
+			};
 			if currentspd < 1 && place_meeting(x, y + 1, obj_wall) {
 				currentspd = savedspd;
+				savedspd = 0;
 				turning = false;
 			};
 		};
@@ -95,23 +102,23 @@ if !turning {
 	if place_meeting(x + currentspd * image_xscale, y, obj_wall) {
 		x += currentspd * image_xscale;
 		while place_meeting(x, y, obj_wall) {
-			x -= sign(image_xscale);
+			x -= image_xscale;
 		};
 	} else {
 		x += currentspd * image_xscale;
 	};
 } else {
 	if place_meeting(x + currentspd * image_xscale * -1, y, obj_wall) {
-		x += currentspd * image_xscale * -1;
+		x -= currentspd * image_xscale;
 		while place_meeting(x, y, obj_wall) {
 			if sign(currentspd) == -1 {
-				x += sign(image_xscale) * -1;
+				x += image_xscale * -1;
 			} else {
-				x -= sign(image_xscale) * -1;
+				x -= image_xscale * -1;
 			}
 		};
 	} else {
-		x += currentspd * image_xscale * -1;
+		x -= currentspd * image_xscale;
 	};
 };
 if place_meeting(x, y + vspd, obj_wall) {

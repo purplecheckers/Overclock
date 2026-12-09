@@ -1,3 +1,5 @@
+checkpointx = x;
+checkpointy = y;
 hspd = 0;
 vspd = 0;
 minspd = 6;
@@ -12,5 +14,6 @@ jump = -10.5;
 can_jump = false;
 coyote_time = 5;
 coyote_clock = 0;
-jump_buffer = 5;
+jump_buffer = 7;
 jump_buffer_clock = 0;
+bounce = false;

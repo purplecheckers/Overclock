@@ -1,0 +1,11 @@
+x = checkpointx;
+y = checkpointy;
+hspd = 0;
+vspd = 0;
+currentspd = 0;
+turning = false;
+savedspd = 0;
+can_jump = false;
+coyote_clock = 0;
+jump_buffer_clock = 0;
+bounce = false;
