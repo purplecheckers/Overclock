@@ -4,6 +4,7 @@ var rightKey = keyboard_check(ord("D"));
 var jumpKeyPressed = keyboard_check_pressed(vk_space);
 var jumpKeyReleased = keyboard_check_released(vk_space);
 if place_meeting(x, y + 1, obj_wall) {
+	image_speed = 1;
 	vspd = 0;
 	can_jump = true;
 	coyote_clock = -1;
@@ -21,7 +22,9 @@ if hspd != 0 {
 			savedspd = currentspd;
 		};
 	};
-	sprite_index = spr_player_run;
+	if place_meeting(x, y + 1, obj_wall) {
+		sprite_index = spr_player_run;
+	};
 	if currentspd == 0 {
 		currentspd = minspd;
 	} else if currentspd < maxspd {
@@ -31,7 +34,9 @@ if hspd != 0 {
 				currentspd = minspd;
 			};
 		} else {
-			sprite_index = spr_player_turn;
+			if place_meeting(x, y + 1, obj_wall) {
+				sprite_index = spr_player_turn;
+			};
 			if currentspd > savedspd * -1 {
 				currentspd -= deceleration * 2;
 			} else {
@@ -47,16 +52,20 @@ if hspd != 0 {
 	image_xscale = hspd;
 } else {
 	turning = false;
-	sprite_index = spr_player_idle;
+	if place_meeting(x, y + 1, obj_wall) {
+		sprite_index = spr_player_idle;
+	};
 	if currentspd > 1 {
-		sprite_index = spr_player_stop;
+		if place_meeting(x, y + 1, obj_wall) {
+			sprite_index = spr_player_stop;
+		};
 		if currentspd < maxspd + 1 {
 			currentspd -= deceleration;
-		}
+		};
 		currentspd -= deceleration;
 	} else {
 		currentspd = 0;
-	}
+	};
 };
 
 if jumpKeyPressed && can_jump {
@@ -94,7 +103,9 @@ if !place_meeting(x, y + 1, obj_wall) {
 	};
 	
 	vspd += _gravity;
-	sprite_index = spr_player_jump;
+	if sprite_index != spr_player_jump {
+		sprite_index = spr_player_jump;
+	};
 };
 
 // Collisions
