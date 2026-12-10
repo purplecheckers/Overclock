@@ -22,7 +22,7 @@ if hspd != 0 {
 			savedspd = currentspd;
 		};
 	};
-	if place_meeting(x, y + 1, obj_wall) {
+	if place_meeting(x, y + 1, obj_wall) && !turning {
 		sprite_index = spr_player_run;
 	};
 	if currentspd == 0 {
@@ -34,7 +34,7 @@ if hspd != 0 {
 				currentspd = minspd;
 			};
 		} else {
-			if place_meeting(x, y + 1, obj_wall) {
+			if place_meeting(x, y + 1, obj_wall) && sprite_index != spr_player_turn {
 				sprite_index = spr_player_turn;
 			};
 			if currentspd > savedspd * -1 {
@@ -52,11 +52,11 @@ if hspd != 0 {
 	image_xscale = hspd;
 } else {
 	turning = false;
-	if place_meeting(x, y + 1, obj_wall) {
+	if place_meeting(x, y + 1, obj_wall) && currentspd <= 1 {
 		sprite_index = spr_player_idle;
 	};
 	if currentspd > 1 {
-		if place_meeting(x, y + 1, obj_wall) {
+		if place_meeting(x, y + 1, obj_wall) && sprite_index != spr_player_stop {
 			sprite_index = spr_player_stop;
 		};
 		if currentspd < maxspd + 1 {
