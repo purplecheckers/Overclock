@@ -1,0 +1,1 @@
+draw_sprite(spr_she_cloved_them, 0, 0, 0);

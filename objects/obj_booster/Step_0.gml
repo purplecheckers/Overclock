@@ -1,1 +1,3 @@
-image_xscale = obj_player.image_xscale;
+if !global.pause {
+	image_xscale = obj_player.image_xscale;
+};
