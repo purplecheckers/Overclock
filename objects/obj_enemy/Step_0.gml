@@ -1,12 +1,12 @@
 // Gravity
-if !place_meeting(x, y + 1, obj_wall) {
+if !place_meeting(x, y + 1, obj_enemywall) {
 	vspd += _gravity;
 };
 
 // Collisions
-if place_meeting(x + move * image_xscale, y, obj_wall) {
+if place_meeting(x + move * image_xscale, y, obj_enemywall) {
 	x += move * image_xscale;
-	while place_meeting(x, y, obj_wall) {
+	while place_meeting(x, y, obj_enemywall) {
 		x -= image_xscale;
 	};
 	image_xscale *= -1;

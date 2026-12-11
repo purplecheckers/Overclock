@@ -1,7 +1,9 @@
 {
   "$GMObject":"",
   "%Name":"obj_checkpoint",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":7,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_checkpoint",
   "overriddenProperties":[],
@@ -28,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_checkpoint",
-    "path":"sprites/spr_checkpoint/spr_checkpoint.yy",
+    "name":"spr_flagpole_idle",
+    "path":"sprites/spr_flagpole_idle/spr_flagpole_idle.yy",
   },
   "spriteMaskId":null,
   "visible":true,

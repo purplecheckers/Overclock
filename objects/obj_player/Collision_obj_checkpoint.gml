@@ -1,5 +1,5 @@
-if other.image_index == 0 {
+if other.sprite_index == spr_flagpole_idle {
 	checkpointx = other.x;
 	checkpointy = other.y;
-	other.image_index = 1;
+	other.sprite_index = spr_checkpoint;
 };
