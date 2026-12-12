@@ -28,8 +28,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_clover_trigger",
-    "path":"sprites/spr_clover_trigger/spr_clover_trigger.yy",
+    "name":"spr_clover",
+    "path":"sprites/spr_clover/spr_clover.yy",
   },
   "spriteMaskId":null,
   "visible":true,
