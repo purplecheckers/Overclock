@@ -12,15 +12,25 @@ if !global.pause {
 		if jump_buffer_clock == -1 {
 			jump_buffer_clock = 0;
 		}
-	};
+	} else {
+		audio_stop_sound(snd_turn);
+	}
 	
 	// Movement
 	hspd = rightKey - leftKey;
 	if hspd != 0 {
+		if !audio_is_playing(snd_run) && place_meeting(x, y + 1, obj_wall) {
+			audio_play_sound(snd_run, "1", false, global.sfx, 0, random_range(0.9, 1.1));
+		}
 		if image_xscale != hspd && currentspd != 0 {
 			turning = true;
+			if place_meeting(x, y + 1, obj_wall) {
+				audio_play_sound(snd_turn, "1", false, global.sfx, 0, random_range(0.9, 1.1));
+			};
 			if savedspd = 0 {
-				savedspd = currentspd;
+				if currentspd > savedspd {
+					savedspd = currentspd;
+				};
 			};
 		};
 		if place_meeting(x, y + 1, obj_wall) && !turning {
@@ -39,15 +49,12 @@ if !global.pause {
 					image_index = 0;
 					sprite_index = spr_player_turn;
 				};
-				if currentspd > savedspd * -1 {
-					currentspd -= deceleration * 2;
-				} else {
-					currentspd = savedspd * -1;
-				};
+				currentspd -= deceleration * 2;
 				if currentspd < 1 && place_meeting(x, y + 1, obj_wall) {
 					currentspd = savedspd;
 					savedspd = 0;
 					turning = false;
+					audio_stop_sound(snd_turn);
 				};
 			};
 		};
@@ -61,17 +68,20 @@ if !global.pause {
 			if place_meeting(x, y + 1, obj_wall) && sprite_index != spr_player_stop {
 				image_index = 0;
 				sprite_index = spr_player_stop;
+				audio_play_sound(snd_turn, "1", false, global.sfx, 0, random_range(0.9, 1.1));
 			};
 			if currentspd < maxspd + 1 {
 				currentspd -= deceleration;
 			};
 			currentspd -= deceleration;
 		} else {
+			audio_stop_sound(snd_turn);
 			currentspd = 0;
 		};
 	};
 
 	if jumpKeyPressed && can_jump {
+		audio_play_sound(snd_jump, "1", false, global.sfx, 0, random_range(0.9, 1.1));
 		vspd = jump;
 		can_jump = false;
 		coyote_clock = -2;
@@ -82,6 +92,7 @@ if !global.pause {
 	if jump_buffer_clock > 0 {
 		jump_buffer_clock--;
 		if jump_buffer_clock == 0 && place_meeting(x, y + 1, obj_wall) {
+			audio_play_sound(snd_jump, "1", false, global.sfx, 0, random_range(0.9, 1.1));
 			vspd = jump;
 			can_jump = false;
 			coyote_clock = -2;

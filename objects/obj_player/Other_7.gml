@@ -5,6 +5,7 @@ if !global.pause {
 	}
 };
 if sprite_index == spr_player_death {
+	global.deaths++;
 	x = checkpointx;
 	y = checkpointy;
 	hspd = 0;
